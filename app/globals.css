@@ -1,0 +1,1282 @@
+/* ============================================
+   BUKU CINTA 3D — Global Styles
+   A romantic, cinematic love book experience
+   ============================================ */
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #FFF5F6;
+  color: #4a2c17;
+  font-family: var(--font-quicksand, 'Segoe UI', sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+:root {
+  --clr-bg: #FFF5F6;
+  --clr-cream: #faf5eb;
+  --clr-cream-dark: #f0e6d0;
+  --clr-gold: #c97d4c;
+  --clr-gold-light: #eeb38a;
+  --clr-wine: #e74c6f; /* Lovely warm rose */
+  --clr-wine-dark: #d13b5a;
+  --clr-wine-deep: #b02844;
+  --clr-text-dark: #4a2c17;
+  --clr-text-body: #5a3a20;
+  --clr-text-muted: #8b7355;
+  --clr-rose: #ff6b8b;
+  --clr-pink: #ff85a1;
+  --font-serif: var(--font-playfair, 'Georgia', serif);
+  --font-sans: var(--font-quicksand, 'Segoe UI', sans-serif);
+}
+
+/* ---- Main Container ---- */
+.buku-cinta-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #FFF0F5 0%, #FFE4E1 30%, #FFD1DC 70%, #E0F7FA 100%);
+}
+
+/* ---- Background Canvas ---- */
+.heart-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---- Vignette Overlay ---- */
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(255,182,193,0.15) 100%);
+}
+
+/* ---- Ambient Glow ---- */
+.ambient-glow {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 107, 138, 0.06) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+  animation: ambientPulse 6s ease-in-out infinite;
+}
+
+@keyframes ambientPulse {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+}
+
+/* ============================================
+   START SCREEN
+   ============================================ */
+.start-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: linear-gradient(135deg, #FFF0F5 0%, #FFE4E1 30%, #FFD1DC 70%, #E0F7FA 100%);
+  padding: 20px;
+}
+
+/* Cute Glassmorphic Envelope Container */
+.envelope-container {
+  position: relative;
+  width: min(290px, 80vw);
+  height: 200px;
+  perspective: 1000px;
+  margin-bottom: 25px;
+  filter: drop-shadow(0 15px 35px rgba(255, 107, 138, 0.25));
+  transition: all 0.5s ease;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Interactive tilt active on mouse/touch drag */
+.envelope {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 240, 245, 0.7));
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  box-shadow: inset 0 0 15px rgba(255, 182, 193, 0.15);
+  overflow: visible;
+  z-index: 2;
+}
+
+/* Back face structure */
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(255, 240, 245, 0.9), rgba(255, 255, 255, 0.95));
+  border-radius: 12px;
+  clip-path: polygon(0 0, 0% 100%, 100% 100%, 100% 0, 50% 55%);
+  z-index: 4;
+}
+
+/* Left & Right flaps */
+.envelope-left {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(255, 240, 245, 0.8), rgba(255, 255, 255, 0.6));
+  border-radius: 12px;
+  clip-path: polygon(0 0, 0% 100%, 50% 50%);
+  z-index: 5;
+}
+
+.envelope-right {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, rgba(255, 240, 245, 0.8), rgba(255, 255, 255, 0.6));
+  border-radius: 12px;
+  clip-path: polygon(100% 0, 100% 100%, 50% 50%);
+  z-index: 5;
+}
+
+/* Top Flap (Opens upwards) */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95), rgba(255, 240, 245, 0.9));
+  border-radius: 12px;
+  clip-path: polygon(0 0, 100% 0, 50% 55%);
+  transform-origin: top center;
+  z-index: 6;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Opened state */
+.envelope-flap.opened {
+  transform: rotateX(180deg);
+  z-index: 1; /* behind card when opened */
+}
+
+/* Wax seal heart stamp */
+.envelope-seal {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.2rem;
+  z-index: 7;
+  cursor: pointer;
+  animation: sealPulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 4px 10px rgba(231, 76, 111, 0.4));
+  transition: all 0.3s ease;
+}
+
+.envelope-seal:hover {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.envelope-seal.broken {
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+}
+
+@keyframes sealPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); filter: drop-shadow(0 4px 10px rgba(231, 76, 111, 0.4)); }
+  50% { transform: translate(-50%, -50%) scale(1.1); filter: drop-shadow(0 6px 18px rgba(231, 76, 111, 0.65)); }
+}
+
+/* Floating Letter inside */
+.envelope-card {
+  position: absolute;
+  bottom: 10px;
+  left: 5%;
+  width: 90%;
+  height: 85%;
+  background: #FFFBF5;
+  border: 1px solid rgba(201, 125, 76, 0.15);
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  padding: 15px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.envelope-card.glide-up {
+  transform: translateY(-110%) scale(1.05);
+  z-index: 8;
+  box-shadow: 0 15px 35px rgba(201, 125, 76, 0.15);
+}
+
+.card-title {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--clr-wine);
+  margin-bottom: 6px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.card-text {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--clr-text-body);
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+}
+
+.start-text {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--clr-wine);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 600;
+  animation: startPulse 2s ease-in-out infinite;
+  margin-top: 15px;
+}
+
+@keyframes startPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ============================================
+   OPENING SEQUENCE
+   ============================================ */
+.opening-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.opening-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+  color: var(--clr-text-dark);
+  text-align: center;
+  letter-spacing: 2px;
+  line-height: 1.6;
+  opacity: 0;
+  text-shadow: 0 2px 15px rgba(255, 255, 255, 0.9);
+  padding: 0 20px;
+  max-width: 600px;
+}
+
+/* ============================================
+   3D BOOK
+   ============================================ */
+.book-scene {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+  opacity: 0;
+}
+
+.book-3d {
+  width: 240px;
+  height: 340px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(-30deg) rotateX(8deg);
+}
+
+.book-face {
+  position: absolute;
+}
+
+/* Back cover */
+.book-cover-back {
+  width: 240px;
+  height: 340px;
+  background: linear-gradient(145deg, #f59fbc, #ffb3c1, #f59fbc);
+  border-radius: 2px 5px 5px 2px;
+  transform: translateZ(-16px);
+  box-shadow: inset 0 0 25px rgba(255, 107, 138, 0.15);
+  border: 1.5px solid rgba(201, 125, 76, 0.4);
+}
+
+/* Spine */
+.book-spine {
+  width: 32px;
+  height: 340px;
+  background: linear-gradient(90deg, #d13b5a, #e74c6f, #d13b5a);
+  transform: rotateY(-90deg) translateX(-16px);
+  transform-origin: left center;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.15);
+  border-top: 2px solid rgba(201, 125, 76, 0.5);
+  border-bottom: 2px solid rgba(201, 125, 76, 0.5);
+}
+
+/* Right page edges */
+.book-pages-edge {
+  width: 28px;
+  height: 328px;
+  top: 6px;
+  right: -14px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #f7f0df 0px, #f7f0df 1.5px,
+    #ebe3d1 1.5px, #ebe3d1 3px
+  );
+  transform: rotateY(90deg) translateZ(12px);
+  transform-origin: left center;
+  border-radius: 0 2px 2px 0;
+}
+
+/* Top page edges */
+.book-top-edge {
+  width: 232px;
+  height: 28px;
+  left: 4px;
+  top: -14px;
+  background: repeating-linear-gradient(
+    to right,
+    #f7f0df 0px, #f7f0df 1.5px,
+    #ebe3d1 1.5px, #ebe3d1 3px
+  );
+  transform: rotateX(90deg) translateZ(12px);
+  transform-origin: center bottom;
+}
+
+/* Bottom page edges */
+.book-bottom-edge {
+  width: 232px;
+  height: 28px;
+  left: 4px;
+  bottom: -14px;
+  background: repeating-linear-gradient(
+    to right,
+    #f7f0df 0px, #f7f0df 1.5px,
+    #ebe3d1 1.5px, #ebe3d1 3px
+  );
+  transform: rotateX(-90deg) translateZ(12px);
+  transform-origin: center top;
+}
+
+/* Front cover pivot wrapper */
+.cover-pivot {
+  position: absolute;
+  width: 240px;
+  height: 340px;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  left: 0;
+  top: 0;
+}
+
+/* Front cover */
+.book-cover-front {
+  position: absolute;
+  width: 240px;
+  height: 340px;
+  background: linear-gradient(145deg, #ffb3c1, #ffc0cb, #f59fbc, #ffb3c1);
+  border-radius: 2px 5px 5px 2px;
+  transform: translateZ(16px);
+  box-shadow:
+    0 5px 25px rgba(255, 107, 138, 0.25),
+    inset 0 0 40px rgba(255, 255, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(201, 125, 76, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+/* Gold emboss texture on cover */
+.book-cover-front::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(201, 125, 76, 0.45);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* Inside of front cover */
+.book-cover-inside {
+  position: absolute;
+  width: 240px;
+  height: 340px;
+  background: linear-gradient(135deg, #f5eed5, #ebe3c8);
+  border-radius: 2px 5px 5px 2px;
+  transform: translateZ(15px) rotateY(180deg);
+  backface-visibility: hidden;
+  box-shadow: inset 0 0 30px rgba(139,115,85,0.15);
+}
+
+/* Cover content */
+.cover-decoration {
+  text-align: center;
+  color: var(--clr-gold);
+  position: relative;
+  z-index: 1;
+}
+
+.cover-ornament {
+  font-size: 1.4rem;
+  display: block;
+  margin: 6px 0;
+  opacity: 0.7;
+  letter-spacing: 8px;
+}
+
+.cover-title {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  margin: 8px 0;
+  color: var(--clr-gold);
+  text-shadow:
+    0 0 10px rgba(212,165,116,0.4),
+    0 2px 4px rgba(0,0,0,0.3);
+}
+
+.cover-heart {
+  font-size: 1.8rem;
+  margin: 6px 0;
+  animation: coverHeartPulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(231,76,111,0.5));
+}
+
+@keyframes coverHeartPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* Book float animation */
+@keyframes bookFloat {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -50%) translateY(-12px); }
+}
+
+.book-floating {
+  animation: bookFloat 4s ease-in-out infinite;
+}
+
+/* Book glow effect */
+.book-glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at center, rgba(255,200,100,0.15) 0%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ============================================
+   BOOK PAGES (Full-screen experience)
+   ============================================ */
+.pages-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1500px;
+  transform-style: preserve-3d;
+}
+
+.book-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  padding: 20px;
+}
+
+.book-page.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Page content panel (looks like a book page) */
+.page-content {
+  width: min(560px, 90vw);
+  max-height: 80vh;
+  background: linear-gradient(
+    145deg,
+    rgba(250,245,235,0.96),
+    rgba(245,238,220,0.98),
+    rgba(240,230,210,0.96)
+  );
+  border-radius: 3px 8px 8px 3px;
+  padding: clamp(30px, 6vw, 60px) clamp(25px, 5vw, 50px);
+  position: relative;
+  box-shadow:
+    -4px 0 15px rgba(139,115,85,0.1),
+    4px 0 15px rgba(0,0,0,0.15),
+    0 10px 40px rgba(0,0,0,0.25),
+    inset 0 0 80px rgba(139,115,85,0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+.page-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle paper texture */
+.page-content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(180,160,130,0.04) 28px,
+      rgba(180,160,130,0.04) 29px
+    );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Book spine shadow on left edge */
+.page-content::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 25px;
+  background: linear-gradient(to right, rgba(120,100,70,0.08), transparent);
+  pointer-events: none;
+  border-radius: 3px 0 0 3px;
+}
+
+/* Corner decorations */
+.page-corner {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  border-color: rgba(180,140,100,0.3);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+}
+.page-corner.tl { top: 14px; left: 14px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.page-corner.tr { top: 14px; right: 14px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.page-corner.bl { bottom: 14px; left: 14px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.page-corner.br { bottom: 14px; right: 14px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+/* ---- Page Typography ---- */
+.page-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--clr-text-muted);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  opacity: 0.7;
+}
+
+.page-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  font-weight: 600;
+  color: var(--clr-text-dark);
+  margin-bottom: 8px;
+  position: relative;
+  line-height: 1.3;
+}
+
+.page-title-line {
+  display: block;
+  width: 50px;
+  height: 1.5px;
+  background: linear-gradient(to right, transparent, var(--clr-gold), transparent);
+  margin: 14px auto 24px;
+}
+
+.page-body {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 3vw, 1.15rem);
+  color: var(--clr-text-body);
+  line-height: 1.75;
+  max-width: 420px;
+}
+
+/* ============================================
+   PAGE 1 — DAY COUNTER
+   ============================================ */
+.day-counter-wrapper {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.counter-label {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--clr-text-muted);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.counter-number {
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 10vw, 5rem);
+  font-weight: 700;
+  color: var(--clr-wine);
+  line-height: 1;
+  text-shadow: 0 3px 12px rgba(139,26,43,0.25);
+}
+
+.counter-unit {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--clr-text-muted);
+  letter-spacing: 2px;
+}
+
+.counter-emoji {
+  font-size: 2rem;
+  margin-top: 15px;
+  animation: heartFloat 2.5s ease-in-out infinite;
+}
+
+/* ============================================
+   PAGE 2 — TYPEWRITER
+   ============================================ */
+.typewriter-container {
+  text-align: left;
+  width: 100%;
+  max-width: 400px;
+  margin-top: 10px;
+}
+
+.typewriter-line {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 3vw, 1.15rem);
+  color: var(--clr-text-body);
+  line-height: 1.8;
+  margin-bottom: 12px;
+  min-height: 1.8em;
+}
+
+.typewriter-line .cursor {
+  display: inline-block;
+  color: var(--clr-wine);
+  font-weight: 300;
+  animation: cursorBlink 0.7s step-end infinite;
+  margin-left: 1px;
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ============================================
+   PAGE 3 — HONEST WORDS
+   ============================================ */
+.honest-container {
+  margin-top: 10px;
+  max-width: 420px;
+}
+
+.honest-line {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 3vw, 1.2rem);
+  color: var(--clr-text-dark);
+  line-height: 2;
+  font-style: italic;
+  opacity: 0;
+}
+
+.honest-emoji {
+  font-size: 1.8rem;
+  margin-top: 25px;
+  opacity: 0;
+}
+
+/* ============================================
+   PAGE 4 — FINAL (JANJI)
+   ============================================ */
+.promise-container {
+  margin-top: 10px;
+  max-width: 400px;
+}
+
+.promise-line {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 3vw, 1.15rem);
+  color: var(--clr-text-body);
+  line-height: 1.8;
+  margin-bottom: 6px;
+}
+
+.promise-highlight {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 4vw, 1.5rem);
+  font-weight: 600;
+  color: var(--clr-wine);
+  margin-top: 12px;
+  line-height: 1.5;
+  text-shadow: 0 2px 8px rgba(139,26,43,0.2);
+}
+
+.names-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 25px);
+  margin-top: 35px;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: visible;
+}
+
+.partner-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  font-weight: 600;
+  color: var(--clr-wine);
+  font-style: italic;
+  animation: nameGlowPulse 3s ease-in-out infinite alternate;
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+
+@keyframes nameGlowPulse {
+  0% {
+    text-shadow: 
+      0 0 10px rgba(255, 107, 139, 0.3),
+      0 0 5px rgba(201, 125, 76, 0.2);
+    transform: scale(1);
+  }
+  100% {
+    text-shadow: 
+      0 0 25px rgba(255, 107, 139, 0.75),
+      0 0 12px rgba(201, 125, 76, 0.4),
+      0 0 5px rgba(255, 255, 255, 0.5);
+    transform: scale(1.02);
+  }
+}
+
+/* Orbiting Golden Stars */
+.orbit-star {
+  position: absolute;
+  font-size: 1.3rem;
+  pointer-events: none;
+  z-index: 10;
+  text-shadow: 0 0 8px rgba(255, 222, 173, 0.9);
+}
+
+.orbit-star.star-1 {
+  animation: orbitAnim1 4.5s linear infinite;
+}
+
+.orbit-star.star-2 {
+  animation: orbitAnim2 4.5s linear infinite;
+}
+
+@keyframes orbitAnim1 {
+  0% { transform: rotate(0deg) translateX(min(110px, 32vw)) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(min(110px, 32vw)) rotate(-360deg); }
+}
+
+@keyframes orbitAnim2 {
+  0% { transform: rotate(180deg) translateX(min(110px, 32vw)) rotate(-180deg); }
+  100% { transform: rotate(540deg) translateX(min(110px, 32vw)) rotate(-540deg); }
+}
+
+.heart-between {
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  color: var(--clr-rose);
+  animation: heartPulse 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(231,76,111,0.4));
+}
+
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.15); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.1); }
+}
+
+.forever-text {
+  margin-top: 25px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--clr-gold);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  animation: shimmerGold 3s ease-in-out infinite;
+}
+
+@keyframes shimmerGold {
+  0%, 100% { opacity: 0.6; text-shadow: 0 0 5px rgba(212,165,116,0.3); }
+  50% { opacity: 1; text-shadow: 0 0 20px rgba(212,165,116,0.6); }
+}
+
+/* Final page extra sparkle canvas overlay */
+.sparkle-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.sparkle-canvas.visible {
+  opacity: 1;
+}
+
+/* ============================================
+   PAGE FLIP OVERLAY
+   ============================================ */
+.page-flip {
+  position: absolute;
+  width: min(560px, 90vw);
+  height: 80vh;
+  max-height: 80vh;
+  background: linear-gradient(
+    to left,
+    rgba(250,245,235,0.99) 0%,
+    rgba(245,238,220,0.97) 40%,
+    rgba(240,230,210,0.95) 100%
+  );
+  z-index: 60;
+  pointer-events: none;
+  box-shadow: 0 10px 45px rgba(255, 107, 138, 0.15), inset 0 0 40px rgba(0, 0, 0, 0.03);
+  display: none;
+  border-radius: 3px 8px 8px 3px;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+.book-nav {
+  position: fixed;
+  bottom: clamp(20px, 5vh, 40px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: clamp(15px, 4vw, 30px);
+  z-index: 50;
+}
+
+.nav-btn {
+  width: clamp(40px, 8vw, 52px);
+  height: clamp(40px, 8vw, 52px);
+  border-radius: 50%;
+  border: 1.5px solid rgba(212,165,116,0.4);
+  background: rgba(15,10,25,0.65);
+  color: var(--clr-gold);
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  line-height: 1;
+  padding-bottom: 2px;
+}
+
+.nav-btn:hover:not(:disabled) {
+  background: rgba(212,165,116,0.15);
+  border-color: var(--clr-gold);
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(212,165,116,0.2);
+}
+
+.nav-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.nav-btn:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+.nav-dots {
+  display: flex;
+  gap: clamp(6px, 2vw, 10px);
+}
+
+.nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(212,165,116,0.25);
+  transition: all 0.4s ease;
+}
+
+.nav-dot.active {
+  background: var(--clr-gold);
+  transform: scale(1.4);
+  box-shadow: 0 0 12px rgba(212,165,116,0.5);
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.animate-in {
+  opacity: 0;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 480px) {
+  .book-3d {
+    width: 180px;
+    height: 260px;
+  }
+  .book-cover-back,
+  .book-cover-front,
+  .book-cover-inside {
+    width: 180px;
+    height: 260px;
+  }
+  .book-spine {
+    height: 260px;
+  }
+  .book-pages-edge {
+    height: 248px;
+  }
+  .book-top-edge,
+  .book-bottom-edge {
+    width: 172px;
+  }
+  .cover-title {
+    font-size: 1.3rem;
+  }
+  .cover-ornament {
+    font-size: 1.1rem;
+  }
+  .page-content {
+    border-radius: 2px 5px 5px 2px;
+  }
+}
+
+@media (max-height: 600px) {
+  .page-content {
+    padding: 25px 20px;
+    max-height: 85vh;
+  }
+  .day-counter-wrapper {
+    margin-top: 15px;
+  }
+  .counter-number {
+    font-size: 3rem;
+  }
+}
+
+/* ============================================
+   SCROLLBAR (for page overflow)
+   ============================================ */
+.page-content::-webkit-scrollbar {
+  width: 4px;
+}
+.page-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+.page-content::-webkit-scrollbar-thumb {
+  background: rgba(180,140,100,0.2);
+  border-radius: 2px;
+}
+
+/* ============================================
+   EXTRA ANIMATIONS
+   ============================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gentleRotate {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* ============================================
+   PREMIUM GLASSMORPHISM & AUDIO CONTROLS
+   ============================================ */
+
+/* Improved premium glassmorphic nav buttons */
+.nav-btn {
+  background: rgba(15, 10, 25, 0.45) !important;
+  border: 1px solid rgba(212, 165, 116, 0.25) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.2), 
+    inset 0 0 12px rgba(255, 255, 255, 0.03);
+}
+
+.nav-btn:hover:not(:disabled) {
+  background: rgba(212, 165, 116, 0.1) !important;
+  border-color: rgba(212, 165, 116, 0.7) !important;
+  box-shadow: 
+    0 0 25px rgba(212, 165, 116, 0.35),
+    inset 0 0 8px rgba(212, 165, 116, 0.15) !important;
+}
+
+.nav-dot {
+  background: rgba(212, 165, 116, 0.18) !important;
+}
+
+.nav-dot.active {
+  background: var(--clr-gold) !important;
+  box-shadow: 0 0 15px var(--clr-gold) !important;
+}
+
+/* Floating Music Control Button */
+.music-btn {
+  position: fixed;
+  top: 25px;
+  right: 25px;
+  z-index: 100;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 165, 116, 0.25);
+  background: rgba(15, 10, 25, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--clr-gold);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.music-btn:hover {
+  transform: scale(1.1);
+  border-color: var(--clr-gold);
+  background: rgba(212, 165, 116, 0.1);
+  box-shadow: 0 0 20px rgba(212, 165, 116, 0.3);
+}
+
+.music-btn:active {
+  transform: scale(0.95);
+}
+
+/* Tooltip on hover */
+.music-tooltip {
+  position: absolute;
+  right: 60px;
+  top: 50%;
+  transform: translateY(-50%) translateX(10px);
+  background: rgba(15, 10, 25, 0.85);
+  border: 1px solid rgba(212, 165, 116, 0.3);
+  backdrop-filter: blur(8px);
+  color: var(--clr-gold-light);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.music-btn:hover .music-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Sound Wave Animation Bars */
+.music-waves {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  width: 20px;
+  height: 18px;
+}
+
+.wave-bar {
+  width: 2px;
+  height: 4px;
+  background-color: var(--clr-gold);
+  border-radius: 1px;
+  transition: height 0.3s ease;
+}
+
+/* Active Visualizer animation */
+.music-btn.playing .wave-bar {
+  animation: bounceWave 1.2s ease-in-out infinite alternate;
+}
+
+.music-btn.playing .bar-1 { animation-delay: 0.1s; }
+.music-btn.playing .bar-2 { animation-delay: 0.4s; }
+.music-btn.playing .bar-3 { animation-delay: 0.2s; }
+.music-btn.playing .bar-4 { animation-delay: 0.6s; }
+
+/* When paused, hold at standard wave-looking height */
+.music-btn:not(.playing) .bar-1 { height: 6px; }
+.music-btn:not(.playing) .bar-2 { height: 12px; }
+.music-btn:not(.playing) .bar-3 { height: 8px; }
+.music-btn:not(.playing) .bar-4 { height: 4px; }
+
+@keyframes bounceWave {
+  0% { height: 4px; }
+  100% { height: 18px; }
+}
+
+/* Ribbon Bookmark */
+.ribbon-bookmark {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(20px, 4vw);
+  height: 105%;
+  background: linear-gradient(90deg, #b02844, #e74c6f, #b02844);
+  z-index: 50;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.15);
+  border-radius: 0 0 3px 3px;
+  transform-origin: top center;
+  pointer-events: none;
+  animation: ribbonSwing 8s ease-in-out infinite;
+}
+
+.ribbon-bookmark::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: min(10px, 2vw) solid transparent;
+  border-right: min(10px, 2vw) solid transparent;
+  border-bottom: 8px solid rgba(250, 245, 235, 0.98); /* matches page cream background */
+}
+
+@keyframes ribbonSwing {
+  0%, 100% { transform: translateX(-50%) rotate(0deg); }
+  50% { transform: translateX(-50%) rotate(1.2deg); }
+}
+
+/* Ghibli Parallax Clouds */
+.clouds-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2; /* behind cards/envelope, on top of basic canvas background */
+  overflow: hidden;
+}
+
+.cloud-layer {
+  position: absolute;
+  width: 250%; /* wider than viewport for parallax translation offset */
+  height: 100%;
+  top: 0;
+  left: -75%;
+  background-size: repeat-x;
+  background-position: left center;
+  background-repeat: repeat-x;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+/* Layer 1 - Deepest, slowest, soft pink */
+.cloud-layer.layer-1 {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500"><path d="M150 350 a80 80 0 0 1 120 -30 a100 100 0 0 1 180 -10 a90 90 0 0 1 160 20 a80 80 0 0 1 110 20 a70 70 0 0 1 80 40 L0 500 Z" fill="%23FFEAF2" opacity="0.45"/></svg>');
+  background-position: left bottom;
+  opacity: 0.7;
+  animation: cloudDrift1 120s linear infinite;
+}
+
+/* Layer 2 - Midground, coral peach, slightly faster */
+.cloud-layer.layer-2 {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500"><path d="M100 380 a60 60 0 0 1 90 -20 a80 80 0 0 1 140 -10 a70 70 0 0 1 120 15 a60 60 0 0 1 90 15 a50 50 0 0 1 70 30 L0 500 Z" fill="%23FFE4E1" opacity="0.65"/></svg>');
+  background-position: left bottom;
+  opacity: 0.85;
+  animation: cloudDrift2 80s linear infinite;
+}
+
+/* Layer 3 - Foreground, soft lavender mint, fastest and puffy */
+.cloud-layer.layer-3 {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500"><path d="M50 420 a40 40 0 0 1 60 -15 a60 60 0 0 1 100 -5 a50 50 0 0 1 80 10 a40 40 0 0 1 60 10 a35 35 0 0 1 50 20 L0 500 Z" fill="%23F3E8FF" opacity="0.85"/></svg>');
+  background-position: left bottom;
+  opacity: 0.9;
+  animation: cloudDrift3 45s linear infinite;
+}
+
+@keyframes cloudDrift1 {
+  0% { background-position-x: 0px; }
+  100% { background-position-x: -2000px; }
+}
+
+@keyframes cloudDrift2 {
+  0% { background-position-x: 0px; }
+  100% { background-position-x: -2000px; }
+}
+
+@keyframes cloudDrift3 {
+  0% { background-position-x: 0px; }
+  100% { background-position-x: -2000px; }
+}
